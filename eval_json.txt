@@ -1,0 +1,152 @@
+{
+    "object": "eval",
+    "created_at": 1785064130,
+    "modified_at": 1785064136,
+    "created_by": "Danish Gaba",
+    "id": "eval_f8e3ce4853654dd2bfd8ea4b10c637a5",
+    "name": "eval-eryymuib",
+    "metadata": {},
+    "properties": {
+        "evals_run_type": "azure_ai"
+    },
+    "data_source_config": {
+        "type": "custom",
+        "item_schema": {},
+        "include_sample_schema": false,
+        "schema": {
+            "item": {
+                "type": "object",
+                "properties": {
+                    "request_id": {
+                        "type": "string"
+                    },
+                    "query": {
+                        "type": "string"
+                    },
+                    "expected_decision": {
+                        "type": "string"
+                    },
+                    "expected_policy_clause": {
+                        "type": "string"
+                    },
+                    "ground_truth": {
+                        "type": "string"
+                    },
+                    "request_details": {
+                        "type": "string"
+                    }
+                },
+                "required": []
+            }
+        }
+    },
+    "testing_criteria": [
+        {
+            "type": "azure_ai_evaluator",
+            "id": "ToolCallAccuracy_f2cc9a54-72ee-4192-bdd0-31b3ced04f9e",
+            "name": "ToolCallAccuracy",
+            "evaluator_name": "builtin.tool_call_accuracy",
+            "evaluator_version": "",
+            "initialization_parameters": {
+                "deployment_name": "gpt-5-mini",
+                "threshold": 3
+            },
+            "data_mapping": {
+                "query": "{{item.query}}",
+                "response": "{{sample.output_items}}",
+                "ground_truth": "{{item.ground_truth}}",
+                "tool_calls": "{{sample.tool_calls}}",
+                "tool_definitions": "{{sample.tool_definitions}}"
+            }
+        },
+        {
+            "type": "azure_ai_evaluator",
+            "id": "TaskCompletion_526f5822-edd6-48e1-8840-e1759425abbc",
+            "name": "TaskCompletion",
+            "evaluator_name": "builtin.task_completion",
+            "evaluator_version": "",
+            "initialization_parameters": {
+                "deployment_name": "gpt-5-mini"
+            },
+            "data_mapping": {
+                "query": "{{item.query}}",
+                "response": "{{sample.output_text}}",
+                "ground_truth": "{{item.ground_truth}}",
+                "tool_calls": "{{sample.tool_calls}}",
+                "tool_definitions": "{{sample.tool_definitions}}"
+            }
+        },
+        {
+            "type": "azure_ai_evaluator",
+            "id": "Relevance_c2d55d32-0d1d-40aa-ba37-184c3933efc7",
+            "name": "Relevance",
+            "evaluator_name": "builtin.relevance",
+            "evaluator_version": "",
+            "initialization_parameters": {
+                "deployment_name": "gpt-5-mini",
+                "threshold": 3
+            },
+            "data_mapping": {
+                "query": "{{item.query}}",
+                "response": "{{sample.output_text}}",
+                "ground_truth": "{{item.ground_truth}}",
+                "tool_calls": "{{sample.tool_calls}}",
+                "tool_definitions": "{{sample.tool_definitions}}"
+            }
+        },
+        {
+            "type": "azure_ai_evaluator",
+            "id": "IntentResolution_2812bd32-bb34-42a5-a1a5-19617181df8e",
+            "name": "IntentResolution",
+            "evaluator_name": "builtin.intent_resolution",
+            "evaluator_version": "",
+            "initialization_parameters": {
+                "deployment_name": "gpt-5-mini",
+                "threshold": 3
+            },
+            "data_mapping": {
+                "query": "{{item.query}}",
+                "response": "{{sample.output_text}}",
+                "ground_truth": "{{item.ground_truth}}",
+                "tool_calls": "{{sample.tool_calls}}",
+                "tool_definitions": "{{sample.tool_definitions}}"
+            }
+        },
+        {
+            "type": "azure_ai_evaluator",
+            "id": "Groundedness_aa83c396-1f07-4983-80ea-291bbd1ab9a6",
+            "name": "Groundedness",
+            "evaluator_name": "builtin.groundedness",
+            "evaluator_version": "",
+            "initialization_parameters": {
+                "deployment_name": "gpt-5-mini",
+                "threshold": 3
+            },
+            "data_mapping": {
+                "query": "{{item.query}}",
+                "response": "{{sample.output_items}}",
+                "ground_truth": "{{item.ground_truth}}",
+                "tool_calls": "{{sample.tool_calls}}",
+                "tool_definitions": "{{sample.tool_definitions}}"
+            }
+        },
+        {
+            "type": "azure_ai_evaluator",
+            "id": "Coherence_ad99ba89-daba-4489-869a-94980e279440",
+            "name": "Coherence",
+            "evaluator_name": "builtin.coherence",
+            "evaluator_version": "",
+            "initialization_parameters": {
+                "deployment_name": "gpt-5-mini",
+                "threshold": 3
+            },
+            "data_mapping": {
+                "query": "{{item.query}}",
+                "response": "{{sample.output_text}}",
+                "ground_truth": "{{item.ground_truth}}",
+                "tool_calls": "{{sample.tool_calls}}",
+                "tool_definitions": "{{sample.tool_definitions}}"
+            }
+        }
+    ]
+}
